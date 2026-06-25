@@ -1,0 +1,7 @@
+/*
+!/.gitignore
+!/README.md
+!/vfu_provider/
+!/vfu_goldgen/
+**/__pycache__/
+*.pyc
