@@ -1,25 +1,28 @@
-This project separates a Federated Unlearning (FU) training and unlearning process into: [1] training environment, [2] server and client behavior definition (OOP), and [3] complex assembly.
-The motivation is to grant researchers the control and extensiveness of Federated Learning (FL). This exterior readMe (this one) file only describes the general usage of the following folders. You can further access these folders to view the detailed readMe file if interested.
+# Verifiable Federated Unlearning - QuickDrop (Method 5)
 
-[1], [2] include:
-1. env_generator: used to generate federated learning training environment i.e. iid, dilichilet etc.
-2. FedAvg: FedAvg server and client, which is the vanilla version of federated learning research.
-3. FedNaiveRetrain: naive retrain server and client.
-4. FedRecover: alias of FedNaiveRetrain.
-5. FedSGA: server and client supporting stochastic gradient ascent (SGA).
-6. **FedQuickDrop: our work**.
-7. utils: datasets, models, and others.
+Additive modules for a white-box verification protocol for client-level
+federated unlearning, applied to QuickDrop (Dhasade et al., MIDDLEWARE 2024).
+This repository contains **only my own contribution**: the `vfu_goldgen/` and
+`vfu_provider/` packages. They are designed to drop into a clone of the
+upstream QuickDrop repository.
 
-[3] includes:
-1. merit: further verification methods i.e. logits distribution described in the Kaggle NIPS23 Machine Unlearning Competition.
-2. **reproduce: artifact evaluation. (If you want to quickly evaluate the work, go to this folder directly.)**
----
+## Setup
 
-If you are not familiar with the conda/pytorch environment installation, we provide a tutorial [conda_env](conda_env) for you reference.
+1. Clone the upstream QuickDrop repo: https://github.com/sacs-epfl/quickdrop
+2. Copy `vfu_goldgen/` and `vfu_provider/` into its root.
+3. Run the gold generation, provider training, and unlearn/recover steps from
+   those packages.
 
----
-How to use the architecture? 
-1. generate FL env using methods in the env_generator.
-2. choose or customize servers and clients.
-3. assemble your own experiment.
----
+## Packages
+
+- **vfu_goldgen/**: ConvNet gold-standard model generation (10 honest
+  retrainings excluding the target client) and the CIFAR-10 environment setup.
+- **vfu_provider/**: the QuickDrop provider - real-data original training with
+  in-situ distillation, client-level SGA unlearning + FedAvg recovery, and
+  F=200 synthetic fine-tuning, producing the three provider configurations
+  (default, extended, finetuned).
+
+## Attribution
+
+The underlying QuickDrop framework is the work of Dhasade et al. and the
+SACS-EPFL group: https://github.com/sacs-epfl/quickdrop
